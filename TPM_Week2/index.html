@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - NavyMart</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Spline+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <a class="brand" href="index.html" aria-label="NavyMart home">
+            <span class="brand-mark">N</span>
+            <span>
+                <strong>NavyMart</strong>
+                <small>for seller</small>
+            </span>
+        </a>
+
+        <nav class="sidebar-nav" aria-label="Main navigation">
+            <a class="nav-link active" href="index.html">
+                <span class="nav-icon">▦</span>
+                <span>Products</span>
+            </a>
+            <a class="nav-link" href="#">
+                <span class="nav-icon">⊞</span>
+                <span>Dashboard</span>
+            </a>
+            <a class="nav-link" href="#">
+                <span class="nav-icon">⌁</span>
+                <span>Orders</span>
+            </a>
+            <a class="nav-link" href="#">
+                <span class="nav-icon">⚙</span>
+                <span>Settings</span>
+            </a>
+        </nav>
+    </aside>
+
+    <main class="workspace">
+        <header class="topbar">
+            <button class="menu-button" type="button" aria-label="Open navigation">☰</button>
+            <div class="profile">
+                <span class="status-dot"></span>
+                <span>user</span>
+                <span class="avatar">U</span>
+            </div>
+        </header>
+
+        <section class="content">
+            <div class="page-heading">
+                <div>
+                    <p class="eyebrow">STORE MANAGEMENT</p>
+                    <h1>Products</h1>
+                    <p class="subtitle">Manage your catalog and keep your inventory up to date.</p>
+                </div>
+                <button class="add-button" id="addProductButton" type="button">
+                    <span>＋</span>
+                    <span>Add Product</span>
+                </button>
+            </div>
+
+            <div class="toolbar">
+                <label class="search-box">
+                    <span aria-hidden="true">⌕</span>
+                    <input id="productSearch" type="search" placeholder="Search products...">
+                </label>
+                <span class="product-count"><strong id="productCount">20</strong> products</span>
+            </div>
+
+            <div class="product-grid" id="productGrid"></div>
+        </section>
+    </main>
+
+    <div class="modal-backdrop" id="productModal" hidden>
+        <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <button class="modal-close" id="closeModal" type="button" aria-label="Close">×</button>
+            <p class="modal-eyebrow" id="modalEyebrow">NEW INVENTORY</p>
+            <h2 id="modalTitle">Add product</h2>
+
+            <form id="productForm">
+                <input id="productId" type="hidden">
+
+                <label class="form-field full">
+                    <span>Product name</span>
+                    <input id="productName" name="name" type="text" placeholder="e.g. Wireless Earbuds" required>
+                </label>
+
+                <div class="form-row">
+                    <label class="form-field">
+                        <span>Price (USD)</span>
+                        <input id="productPrice" name="price" type="number" min="0" step="0.01" placeholder="0.00" required>
+                    </label>
+                    <label class="form-field">
+                        <span>Category</span>
+                        <select id="productCategory" name="category" required>
+                            <option value="men's clothing">men's clothing</option>
+                            <option value="electronics">electronics</option>
+                            <option value="women's clothing">women's clothing</option>
+                            <option value="jewelery">jewelery</option>
+                        </select>
+                    </label>
+                </div>
+
+                <label class="form-field full">
+                    <span>Image URL</span>
+                    <input id="productImage" name="image" type="url" placeholder="https://">
+                </label>
+
+                <label class="form-field full">
+                    <span>Description</span>
+                    <textarea id="productDescription" name="description" rows="4" placeholder="Describe this product..." required></textarea>
+                </label>
+
+                <div class="modal-actions">
+                    <button class="cancel-button" id="cancelModal" type="button">Cancel</button>
+                    <button class="save-button" type="submit" id="saveProduct">Add product</button>
+                </div>
+            </form>
+        </section>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>
